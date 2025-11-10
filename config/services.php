@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'gateway_one' => [
+        'url' => env('GATEWAY_ONE_URL', 'http://localhost:3001'),
+        'email' => env('GATEWAY_ONE_EMAIL'),
+        'token' => env('GATEWAY_ONE_TOKEN'),
+    ],
+    'gateway_two' => [
+        'url' => env('GATEWAY_TWO_URL', 'http://localhost:3002'),
+        'token' => env('GATEWAY_TWO_TOKEN'),
+        'secret' => env('GATEWAY_TWO_SECRET'),
+    ],
+
 ];
