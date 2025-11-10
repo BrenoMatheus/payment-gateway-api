@@ -1,0 +1,1140 @@
+type: collection.insomnia.rest/5.0
+name: My first collection
+meta:
+  id: wrk_16d803072a784225a46a4185648b397f
+  created: 1762186924336
+  modified: 1762186924336
+  description: ""
+collection:
+  - name: Multi-Gateways Mock APIs
+    meta:
+      id: fld_62223418020a4c1f9e0a1c04aa8d43a4
+      created: 1762186949637
+      modified: 1762186949637
+      sortKey: -1762186946503
+      description: >-
+        Para iniciar os mocks:
+
+
+        **Com autenticação:**
+
+        ```bash
+
+        docker run -p 3001:3001 -p 3002:3002 matheusprotzen/gateways-mock
+
+        ```
+
+
+        **Sem autenticação:**
+
+        ```bash
+
+        docker run -p 3001:3001 -p 3002:3002 -e REMOVE_AUTH='true'
+        matheusprotzen/gateways-mock
+
+        ```
+    children:
+      - name: Gateway 1
+        meta:
+          id: fld_e9832770548a4cf1a1e01f65486db9cc
+          created: 1762186949639
+          modified: 1762186949639
+          sortKey: -1762186946502
+          description: ""
+        children:
+          - url: http://localhost:3001/login
+            name: Login
+            meta:
+              id: req_5e90a8ed640943bf8092f04515eef0e0
+              created: 1762186949640
+              modified: 1762366986587
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946501
+            method: POST
+            body:
+              mimeType: text/plain
+              text: |-
+                {
+                    "email": "dev@betalent.tech",
+                    "token": "FEC9BB078BF338F464F96B48089EB498"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3001/transactions
+            name: List Transactions
+            meta:
+              id: req_a94ac652518d4605af7586b5b39b7f72
+              created: 1762186949641
+              modified: 1762788058593
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946500
+            method: GET
+            authentication:
+              type: bearer
+              disabled: false
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjI3ODgwNDcsImV4cCI6MTc2Mjc4ODEwN30.w1Dv282W0053PzFWcXL5fmztp_3qhuXWfozDWRZhOuY
+              prefix: ""
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3001/transactions
+            name: Create Transaction
+            meta:
+              id: req_fc387068f44143d19f9f3e43571d2234
+              created: 1762186949641
+              modified: 1762634906623
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946499
+            method: POST
+            body:
+              mimeType: text/plain
+              text: |-
+                {
+                    "amount": 1000,
+                    "name": "tester",
+                    "email": "tester@email.com",
+                    "cardNumber": "5569000000006063",
+                    "cvv": "010"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            authentication:
+              type: bearer
+              disabled: false
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjI1NTk1MzksImV4cCI6MTc2MjU1OTU5OX0.yg9h_l0mGcv-GN6K-w-A6_fGPw_-oLgBD2QdKcP1ieY
+              prefix: ""
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3001/transactions/9ec3963e-faa1-440b-9454-0ad83ff63b9e/charge_back
+            name: Chargeback
+            meta:
+              id: req_03c8565816884522a9a9bc08ecbd725a
+              created: 1762186949642
+              modified: 1762633681718
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946498
+            method: POST
+            authentication:
+              type: bearer
+              disabled: false
+              token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NjI2MzM2MzEsImV4cCI6MTc2MjYzMzY5MX0.hqgzTgBSt4bs1Vgbkgwj3AmIoUP8Cinrnw9CaDQXZ2I
+              prefix: ""
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Gateway 2
+        meta:
+          id: fld_f9360722b5cf4cd293523145bdcc488e
+          created: 1762186949642
+          modified: 1762186949642
+          sortKey: -1762186946497
+          description: ""
+        children:
+          - url: http://localhost:3002/transacoes
+            name: Criar Transação
+            meta:
+              id: req_e3773ec5fed64348abeffbac3ea76261
+              created: 1762186949643
+              modified: 1762557575939
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946495
+            method: POST
+            body:
+              mimeType: text/plain
+              text: |-
+                {
+                    "valor": 10,
+                    "nome": "tester",
+                    "email": "tester@email.com",
+                    "numeroCartao": "5569000000006063",
+                    "cvv": "123"
+                }
+            headers:
+              - name: Gateway-Auth-Token
+                value: tk_f2198cc671b5289fa856
+              - name: Gateway-Auth-Secret
+                value: 3d15e8ed6131446ea7e3456728b1211f
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3002/transacoes
+            name: Listar Transações
+            meta:
+              id: req_f36ede107b5748c789f561211bc37755
+              created: 1762186949643
+              modified: 1762186949643
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946496
+            method: GET
+            headers:
+              - name: Gateway-Auth-Token
+                value: tk_f2198cc671b5289fa856
+              - name: Gateway-Auth-Secret
+                value: 3d15e8ed6131446ea7e3456728b1211f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3002/transacoes/reembolso
+            name: Reembolso
+            meta:
+              id: req_e1bee28b372a43768c33f17259386d39
+              created: 1762186949644
+              modified: 1762367158899
+              isPrivate: false
+              description: ""
+              sortKey: -1762186946494
+            method: POST
+            body:
+              mimeType: text/plain
+              text: |-
+                {
+                    "id": "49261698-de6a-4526-b3f8-300c6f751762"
+                }
+            headers:
+              - name: Gateway-Auth-Token
+                value: tk_f2198cc671b5289fa856
+              - name: Gateway-Auth-Secret
+                value: 3d15e8ed6131446ea7e3456728b1211f
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: product
+        meta:
+          id: fld_0aa3bae7f9d8452bbf02387342c3d1ce
+          created: 1762271727218
+          modified: 1762271733814
+          sortKey: -1762186946602
+          description: ""
+        children:
+          - url: http://localhost:8000/products/
+            name: create
+            meta:
+              id: req_7b338fe414104dc18303a246419648dd
+              created: 1762271751476
+              modified: 1762439089467
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751476
+            method: POST
+            body:
+              mimeType: application/json
+              text: |
+                {
+                  "name": "Armação Oakley",
+                  "amount": 499.90
+                }
+            parameters:
+              - id: pair_6d0cc94383de4f819fde532dad993a41
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+              - id: pair_94943420f7a846058cc4b5d5963abc7a
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: application/json
+                id: pair_79c62dc2972f4502bde3c61379b1ff2a
+              - name: User-Agent
+                value: insomnia/12.0.0
+                id: pair_1a5b89e1b6ea4b38b940dca784656548
+              - id: pair_c9ae6e67ff464a1e948736593c8f6560
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: 3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/products/
+            name: GetAll
+            meta:
+              id: req_54c790b8b1d14d0a9aa2fdb3eb73b398
+              created: 1762282266845
+              modified: 1762439086524
+              isPrivate: false
+              description: ""
+              sortKey: -1762282266845
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/products/2
+            name: Update
+            meta:
+              id: req_02dc94d6e1f745fabd1b0fb2ab329bc5
+              created: 1762282344526
+              modified: 1762439083791
+              isPrivate: false
+              description: ""
+              sortKey: -1762282344526
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |
+                {
+                  "name": "Armação Ray-Ban",
+                  "amount": 499.90
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/products/3
+            name: Delete
+            meta:
+              id: req_911e033956a74db7a19f5c25ff10719f
+              created: 1762282435986
+              modified: 1762439080852
+              isPrivate: false
+              description: ""
+              sortKey: -1762282435986
+            method: DELETE
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: user
+        meta:
+          id: fld_764c41d049914162b5faa13cca1faf97
+          created: 1762292317323
+          modified: 1762292317323
+          sortKey: -1762186946552.5
+          description: ""
+        children:
+          - url: http://localhost:8000/users/
+            name: create
+            meta:
+              id: req_134cf16581f04e72af22d0f8548f6eb6
+              created: 1762292317333
+              modified: 1762439073900
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751476
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"id": 1,
+                	"email": "finan@betalent.tech",
+                	"password": "123456",
+                	"role": "MANAGER"
+                }
+            parameters:
+              - id: pair_6d0cc94383de4f819fde532dad993a41
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+              - id: pair_94943420f7a846058cc4b5d5963abc7a
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: application/json
+                id: pair_79c62dc2972f4502bde3c61379b1ff2a
+              - name: User-Agent
+                value: insomnia/12.0.0
+                id: pair_1a5b89e1b6ea4b38b940dca784656548
+              - id: pair_c9ae6e67ff464a1e948736593c8f6560
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: 3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/users/
+            name: GetAll
+            meta:
+              id: req_b028923e05404c0aa77ea13d371d1838
+              created: 1762292317334
+              modified: 1762621105957
+              isPrivate: false
+              description: ""
+              sortKey: -1762282266845
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 5|MyCZBgIexfm3lwT9nC2dzVTkHh4Fjc0Soh34tUTp22f54d7f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/users/3
+            name: Update
+            meta:
+              id: req_9ed7d89965874d7dbb4681df0ffce501
+              created: 1762292317335
+              modified: 1762439068436
+              isPrivate: false
+              description: ""
+              sortKey: -1762282344526
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"email": "finance@betalent.tech",
+                	"password": "123456",
+                	"role": "MANAGER"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/users/3
+            name: Delete
+            meta:
+              id: req_923cdd73d2b34a4195e59fa231c6fdeb
+              created: 1762292317336
+              modified: 1762439065542
+              isPrivate: false
+              description: ""
+              sortKey: -1762282435986
+            method: DELETE
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/login
+            name: login
+            meta:
+              id: req_719d90f3af8f49aa8f37435f9af6199c
+              created: 1762438980254
+              modified: 1762634995966
+              isPrivate: false
+              description: ""
+              sortKey: -1762438980254
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "email": "dev@betalent.tech",
+                  "password": "123456"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: ""
+            name: logout
+            meta:
+              id: req_fb3e24b151b647aeb6b337f32724441b
+              created: 1762438984483
+              modified: 1762439057419
+              isPrivate: false
+              description: ""
+              sortKey: -1762438984483
+            method: POST
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: client
+        meta:
+          id: fld_1a8b169b2f7148e493f421bb6d9a3103
+          created: 1762293485943
+          modified: 1762293485943
+          sortKey: -1762186946527.75
+          description: ""
+        children:
+          - url: http://localhost:8000/clients
+            name: create
+            meta:
+              id: req_c8c5e320e6074fda98851ad68227867a
+              created: 1762293485952
+              modified: 1762439104889
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751476
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"name": "dasdasd Murazik",
+                	"email": "sdasdsada.tiana@example.com"
+                }
+            parameters:
+              - id: pair_6d0cc94383de4f819fde532dad993a41
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+              - id: pair_94943420f7a846058cc4b5d5963abc7a
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: application/json
+                id: pair_79c62dc2972f4502bde3c61379b1ff2a
+              - name: User-Agent
+                value: insomnia/12.0.0
+                id: pair_1a5b89e1b6ea4b38b940dca784656548
+              - id: pair_c9ae6e67ff464a1e948736593c8f6560
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: 1|MePCll8Obfppl30cquHGGWe2Sic2grPXzvXh16HQ97602c2e
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/clients/
+            name: GetAll
+            meta:
+              id: req_959a7603ccb743d5b8859cd709068f30
+              created: 1762293485953
+              modified: 1762621067081
+              isPrivate: false
+              description: ""
+              sortKey: -1762282266845
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 5|MyCZBgIexfm3lwT9nC2dzVTkHh4Fjc0Soh34tUTp22f54d7f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/clients/1
+            name: Update
+            meta:
+              id: req_0b65612342a8406f9ffdc134bcc1f2ef
+              created: 1762293485954
+              modified: 1762439099483
+              isPrivate: false
+              description: ""
+              sortKey: -1762282344526
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"name": "aaaaa Murazik",
+                	"email": "aaaaa.tiana@example.com"
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 1|MePCll8Obfppl30cquHGGWe2Sic2grPXzvXh16HQ97602c2e
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/clients/21
+            name: Delete
+            meta:
+              id: req_188e10f1869d445c9b08f5d3cd84de02
+              created: 1762293485956
+              modified: 1762439095759
+              isPrivate: false
+              description: ""
+              sortKey: -1762282435986
+            method: DELETE
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 1|MePCll8Obfppl30cquHGGWe2Sic2grPXzvXh16HQ97602c2e
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: gateway
+        meta:
+          id: fld_c7d8928198cf4b8eb130460d0c9cb1fb
+          created: 1762440593518
+          modified: 1762440593518
+          sortKey: -1762186946577.25
+          description: ""
+        children:
+          - url: http://localhost:8000/gateways/
+            name: create
+            meta:
+              id: req_3fba301e4bcc40a2a3ee0842a9f3380d
+              created: 1762440593528
+              modified: 1762441137926
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751476
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                		"id": 1,
+                		"name": "Gateway 1",
+                		"token": "FEC9BB078BF338F464F96B48089EB498",
+                		"is_active": true,
+                		"priority": 1
+                }
+            parameters:
+              - id: pair_6d0cc94383de4f819fde532dad993a41
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+              - id: pair_94943420f7a846058cc4b5d5963abc7a
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: application/json
+                id: pair_79c62dc2972f4502bde3c61379b1ff2a
+              - name: User-Agent
+                value: insomnia/12.0.0
+                id: pair_1a5b89e1b6ea4b38b940dca784656548
+              - id: pair_c9ae6e67ff464a1e948736593c8f6560
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: 3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/gateways/
+            name: GetAll
+            meta:
+              id: req_15f307422f86419db5acf1bb9e201e41
+              created: 1762440593529
+              modified: 1762796091631
+              isPrivate: false
+              description: ""
+              sortKey: -1762282266845
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 9|d69ZngRfSWn4DapyxbbL91j2ee1gkeKdTNa5uT90873d9cdb
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/gateways/2
+            name: Update
+            meta:
+              id: req_64c0d703b0724208bd8d77505f2248d2
+              created: 1762440593530
+              modified: 1762441145865
+              isPrivate: false
+              description: ""
+              sortKey: -1762282344526
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                		"id": 1,
+                		"name": "Gateway 1",
+                		"token": "FEC9BB078BF338F464F96B48089EB498",
+                		"is_active": true,
+                		"priority": 1
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/gateways/3
+            name: Delete
+            meta:
+              id: req_a4c7270a24a74fd4a8a48785989d2f3d
+              created: 1762440593531
+              modified: 1762440608168
+              isPrivate: false
+              description: ""
+              sortKey: -1762282435986
+            method: DELETE
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: "\t3|fw7jMdOOUOe8ZxZhWMX5Y2ahsrxVszf0fwHgkZ8g5181fd33"
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/gateways/2/priority
+            name: UpdatePriority
+            meta:
+              id: req_b5098541f52b4022a9225d5e128d2d2e
+              created: 1762441081012
+              modified: 1762796113473
+              isPrivate: false
+              description: ""
+              sortKey: -1762282305685.5
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "priority": 2
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 9|d69ZngRfSWn4DapyxbbL91j2ee1gkeKdTNa5uT90873d9cdb
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/gateways/2/toggle
+            name: UpdateToggle
+            meta:
+              id: req_f6a75ec5f9ad42d38ac72ce0e62564e9
+              created: 1762795911152
+              modified: 1762795911152
+              isPrivate: false
+              description: ""
+              sortKey: -1762282286265.25
+            method: PATCH
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "is_active": true
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 1|6XfKhgFqmxMLFnZU6eMeYdKjQHGk4kOTFviKOc020097df66
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: transactions
+        meta:
+          id: fld_8a53d71c1b5a41f384daf0c8fe46d8dd
+          created: 1762447634187
+          modified: 1762447634187
+          sortKey: -1762186946515.375
+          description: ""
+        children:
+          - url: http://localhost:8000/transactions
+            name: create
+            meta:
+              id: req_5258e58089be43218aa899c63938d9a9
+              created: 1762447634190
+              modified: 1762786317836
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751476
+            method: POST
+            body:
+              mimeType: application/json
+              text: |
+                {
+                  "client_id": 1,
+                  "cardNumber": "4111111111111111",
+                  "cvv": "123",
+                  "gateway_id": 1,
+                  "products": [
+                    {
+                      "product_id": 2,
+                      "quantity": 1
+                    },
+                    {
+                      "product_id": 5,
+                      "quantity": 2
+                    }
+                  ]
+                }
+            parameters:
+              - id: pair_6d0cc94383de4f819fde532dad993a41
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+              - id: pair_94943420f7a846058cc4b5d5963abc7a
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            headers:
+              - name: Content-Type
+                value: application/json
+                id: pair_79c62dc2972f4502bde3c61379b1ff2a
+              - name: User-Agent
+                value: insomnia/12.0.0
+                id: pair_1a5b89e1b6ea4b38b940dca784656548
+              - id: pair_c9ae6e67ff464a1e948736593c8f6560
+                name: ""
+                value: ""
+                description: ""
+                disabled: false
+            authentication:
+              type: bearer
+              token: 8|LbzuERbhoumpbnHJcg32ntFZbOwQCCLqJHkg5qll804c1653
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/clients/1/transactions
+            name: getByClient
+            meta:
+              id: req_01891bb8e005421cafedc0cd0d72eb4a
+              created: 1762630933904
+              modified: 1762632920685
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751576
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 5|MyCZBgIexfm3lwT9nC2dzVTkHh4Fjc0Soh34tUTp22f54d7f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/transactions
+            name: getAll
+            meta:
+              id: req_c60291b732cb496ba4f3b0ebd8b8b4be
+              created: 1762633288338
+              modified: 1762633294381
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751526
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 5|MyCZBgIexfm3lwT9nC2dzVTkHh4Fjc0Soh34tUTp22f54d7f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/transactions/23
+            name: Show
+            meta:
+              id: req_106184b0ef1f475e9bcb6298f68dd841
+              created: 1762633381676
+              modified: 1762786330039
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751551
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 5|MyCZBgIexfm3lwT9nC2dzVTkHh4Fjc0Soh34tUTp22f54d7f
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:8000/transactions/23/refund
+            name: Reembolso
+            meta:
+              id: req_201639fce47647aeb1e9503830edf74c
+              created: 1762634873570
+              modified: 1762786365533
+              isPrivate: false
+              description: ""
+              sortKey: -1762271751563.5
+            method: POST
+            headers:
+              - name: User-Agent
+                value: insomnia/12.0.0
+            authentication:
+              type: bearer
+              token: 7|h00BkpeywQcGsCNUPrc2UNEONcCsCYz556KrIFfDbe43c0ea
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d17d9fbdb5989cdbeb6a410ed2e579071aba11d4
+    created: 1762186924340
+    modified: 1762544223966
+  cookies:
+    - key: laravel-session
+      value: eyJpdiI6ImJFd3RJSGh6UytWMEdVWkNmQlpxRnc9PSIsInZhbHVlIjoiQzNJUDMvU2lReENmUjFtMzcwMVNsdnU0aXdjNXlZbWRKMkZsWU9hNzY4YTkxaDljNGpVRzE1S1dha0crWWh6ZTh5dk9EKzlyWXJGaC92R2E5MmNaS1Jna0h1YnJyalZGV2R3Nm9nR1BjZ3RveXpKS0o5U1d4Y1NDQ25qK2RaRUMiLCJtYWMiOiIwM2ZhN2U3NDk3NjkyNDU0MTg4YWZiMTUzMTAwNjZjZDY5YzUyN2M0NjYxN2QyZDUzMWVjYTBmMDFkZDgxYzM3IiwidGFnIjoiIn0%3D
+      maxAge: 7200
+      domain: localhost
+      path: /
+      httpOnly: true
+      hostOnly: true
+      creation: 2025-11-03T20:02:27.274Z
+      lastAccessed: 2025-11-07T19:37:03.966Z
+      sameSite: lax
+      id: c30fed09-9087-4a6b-bc88-5943d70d69e2
+    - key: XSRF-TOKEN
+      value: eyJpdiI6IlRuRG4ra1RENzR5ZWI5S1hXOUdKMlE9PSIsInZhbHVlIjoiVmQwZDMwVFVFQVZ2MERES3NaWVV3c0hNSGUrK2NYM095L0JKcHowUkh6ck9DTldOMWZxSlJDdlN4VzVrc09jZWZyMnlodkFQdDQ1WFhlNDBRV29XZm9lRG4zRTZhM0w3T0FuU2Uybm9rWUZsa05XUWxiSUc2VE5paU1kZkx3ZlkiLCJtYWMiOiJjZjBhOTQ4ZjdiNGIwMWE0YmVmMGQ3YTc5ZGEzYjE4Yjc0ZWQzNGYyZDliODg1NmE1NGYyNTE0NGVmNTY3NmEwIiwidGFnIjoiIn0%3D
+      maxAge: 7200
+      domain: localhost
+      path: /
+      hostOnly: true
+      creation: 2025-11-04T22:13:23.814Z
+      lastAccessed: 2025-11-07T19:37:03.965Z
+      sameSite: lax
+      id: c3442a92-21f5-43a9-93b9-dcf4fc9170b2
+environments:
+  name: Base Environment
+  meta:
+    id: env_d17d9fbdb5989cdbeb6a410ed2e579071aba11d4
+    created: 1762186924339
+    modified: 1762440904058
+    isPrivate: false
+  data:
+    "{{token}}": 1|6XfKhgFqmxMLFnZU6eMeYdKjQHGk4kOTFviKOc020097df66
+    "": ""
